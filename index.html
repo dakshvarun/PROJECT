@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Database 📚🎓🔥</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg: #050b18;
+      --card: rgba(11, 24, 47, 0.88);
+      --border: rgba(96, 165, 250, 0.24);
+      --muted: #9aafd0;
+      --white: #f4f7ff;
+    }
+    
+    body {
+      min-height: 100vh;
+      padding: 28px 5%;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--white);
+      background:
+      radial-gradient(ellipse at 85% 5%, #172b65 0, transparent 35%),
+      radial-gradient(ellipse at 5% 55%, #111f58 0, transparent 35%),
+      var(--bg);
+      overflow-x: hidden;
+    }
+    
+    body::before {
+      content: "";
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      right: -180px;
+      bottom: -180px;
+      border-radius: 50%;
+      background: #702cff;
+      filter: blur(140px);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    
+    .navbar {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    
+    .flame {
+      font-size: 30px;
+      color: #ffca28;
+    }
+    
+    .brand small {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    
+    .connection {
+      padding: 11px 17px;
+      border: 1px solid var(--border);
+      background: rgba(40, 80, 145, 0.22);
+      border-radius: 30px;
+      color: #c7d9f9;
+      font-size: 13px;
+    }
+    
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #fbbf24;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(18px);
+    }
+    
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .icon-box {
+      width: 66px;
+      height: 66px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #253d83, #5127a8);
+      font-size: 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 35px #172c6140;
+    }
+    
+    h1 {
+      font-size: clamp(30px, 5vw, 47px);
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    
+    h1 span {
+      background: linear-gradient(90deg, #39b7ff, #a16aff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 580px;
+    }
+    
+    .hero-art {
+      font-size: clamp(65px, 10vw, 115px);
+      filter: drop-shadow(0 12px 25px #3678ff40);
+      padding: 10px;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 11px;
+      color: #b5c9ec;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+    
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(22, 39, 69, 0.72);
+      border: 1px solid #294675;
+      border-radius: 14px;
+      padding: 0 18px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    
+    .input-wrap:focus-within {
+      border-color: #619cff;
+      box-shadow: 0 0 0 4px #3b82f61c;
+    }
+    
+    .input-icon {
+      font-size: 20px;
+      color: #83b8ff;
+    }
+    
+    input {
+      width: 100%;
+      min-width: 0;
+      height: 61px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: white;
+      font: inherit;
+      font-size: 16px;
+    }
+    
+    input::placeholder {
+      color: #8095b8;
+    }
+    
+    .save-btn {
+      width: 100%;
+      min-height: 63px;
+      margin-top: 8px;
+      border: 1px solid #75c7ff;
+      border-radius: 15px;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(100deg, #168ff5, #5865ff 55%, #a044f4);
+      box-shadow: 0 10px 35px #3c65ff30;
+      transition: transform 0.2s, filter 0.2s;
+    }
+    
+    .save-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.12);
+    }
+    
+    .save-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+    
+    .status {
+      margin-top: 25px;
+      padding: 17px 19px;
+      border: 1px solid #234783;
+      background: rgba(19, 43, 83, 0.5);
+      border-radius: 13px;
+      color: #b4c8e8;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    
+    .status.success {
+      color: #86efac;
+      border-color: #166534;
+    }
+    
+    .status.error {
+      color: #fca5a5;
+      border-color: #991b1b;
+    }
+    
+    footer {
+      max-width: 1400px;
+      margin: 30px auto 0;
+      padding: 24px 10px;
+      text-align: center;
+      border-top: 1px solid #20324f;
+      color: #90a8ce;
+      font-size: 13px;
+    }
+    
+    footer strong {
+      color: #dce8ff;
+    }
+    
+    @media (max-width: 600px) {
+      body {
+        padding: 22px 16px;
+      }
+      
+      .navbar {
+        margin-bottom: 28px;
+      }
+      
+      .brand {
+        font-size: 17px;
+      }
+      
+      .connection {
+        font-size: 11px;
+        padding: 9px 10px;
+      }
+      
+      .hero-art {
+        display: none;
+      }
+      
+      .card {
+        border-radius: 20px;
+      }
+      
+      .hero {
+        margin-bottom: 30px;
+      }
+      
+      input {
+        height: 56px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="flame">🔥</span>
+      <div>
+        Firebase
+        <small>Student Database</small>
+      </div>
+    </div>
+    
+    <div class="connection">
+      <span class="dot" id="connectionDot"></span>
+      <span id="connectionText">Initializing Firebase...</span>
+    </div>
+  </header>
+  
+  <main class="container">
+    <section class="card">
+      <div class="hero">
+        <div>
+          <div class="icon-box">🎓</div>
+          <h1>Student <span>Registration</span></h1>
+          <p class="subtitle">
+            Add new students to your database. Enter the details
+            below and save them to Firebase Cloud Firestore.
+          </p>
+        </div>
+        
+        <div class="hero-art" aria-hidden="true">📚</div>
+      </div>
+      
+      <form id="studentForm">
+        <div class="form-group">
+          <label for="name">STUDENT NAME</label>
+          <div class="input-wrap">
+            <span class="input-icon">♙</span>
+            <input id="name" type="text"
+            placeholder="Enter student name"
+            autocomplete="name" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="branch">BRANCH</label>
+          <div class="input-wrap">
+            <span class="input-icon">⌂</span>
+            <input id="branch" type="text"
+            placeholder="Enter branch name" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="rollno">ROLL NUMBER</label>
+          <div class="input-wrap">
+            <span class="input-icon">#</span>
+            <input id="rollno" type="number"
+            placeholder="Enter roll number"
+            min="1" step="1" required>
+          </div>
+        </div>
+        
+        <button class="save-btn" id="saveBtn" type="submit">
+          ♧ &nbsp; Save Student
+        </button>
+      </form>
+      
+      <div class="status" id="msg" role="status" aria-live="polite">
+        ⓘ &nbsp; Ready to save student details.
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    🔥 &nbsp; Powered by <strong>Firebase</strong>
+    &nbsp; • &nbsp; myfreedata-base
+  </footer>
+  
+  <script type="module">
+    import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+    
+    import {
+      getFirestore,
+      collection,
+      addDoc
+    } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+    
+    // Use your actual Firebase configuration from Project settings.
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyAHGIuh8xNJvA6tlOeZazKDMVbgI_qq4AM",
+      authDomain: "myfreedata-base.firebaseapp.com",
+      projectId: "myfreedata-base",
+      storageBucket: "myfreedata-base.firebasestorage.app",
+      messagingSenderId: "954427949911",
+      appId: "1:954427949911:web:bd285846685968847bb412",
+      measurementId: "G-W56S8HVV31"
+    };
+    
+    const msg = document.getElementById("msg");
+    const saveBtn = document.getElementById("saveBtn");
+    const connectionText = document.getElementById("connectionText");
+    const connectionDot = document.getElementById("connectionDot");
+    
+    function showMessage(message, type = "") {
+      msg.textContent = message;
+      msg.className = "status " + type;
+    }
+    
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      
+      connectionText.textContent = "Firebase initialized";
+      connectionDot.style.background = "#34d399";
+      
+      document.getElementById("studentForm")
+      .addEventListener("submit", async (event) => {
+        event.preventDefault();
+        
+        const name = document.getElementById("name").value.trim();
+        const branch = document.getElementById("branch").value.trim();
+        const rollValue = document.getElementById("rollno").value;
+        const rollno = Number(rollValue);
+        
+        if (!name || !branch || !rollValue ||
+        !Number.isSafeInteger(rollno) || rollno < 1) {
+          showMessage("Please enter valid details.", "error");
+          return;
+        }
+        
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving student...";
+        showMessage("Connecting to Firestore and saving...");
+        
+        try {
+          await addDoc(collection(db, "Students"), {
+            Name: name,
+            Branch: branch,
+            Rollno: rollno
+          });
+          
+          showMessage("✓ Student saved successfully to Firestore!", "success");
+          document.getElementById("studentForm").reset();
+        } catch (error) {
+          console.error(error);
+          showMessage("Could not save: " + error.message, "error");
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "♧  Save Student";
+        }
+      });
+    } catch (error) {
+      console.error(error);
+      connectionText.textContent = "Configuration error";
+      connectionDot.style.background = "#f87171";
+      showMessage("Firebase initialization failed. Check your configuration.", "error");
+    }
+  </script>
+</body>
+</html>
